@@ -30,6 +30,20 @@ function resize() {
   }
 }
 
+function resetRound() {
+  state.vx = 0;
+  state.vy = 0;
+  state.wobble = 0;
+  state.squash = 0;
+  state.time = 0;
+  state.guilt = 0;
+  state.roundOver = false;
+  state.stingPlayed = false;
+  state.cx = width * 0.5;
+  state.cy = height * 0.5;
+  lastPointer = null;
+}
+
 function nudge(dx, dy) {
   if (state.roundOver) return;
   const length = Math.hypot(dx, dy) || 1;
@@ -81,6 +95,7 @@ function keyDown(event) {
 
 window.addEventListener('keydown', keyDown);
 window.addEventListener('resize', resize);
+document.getElementById('resetButton').addEventListener('click', resetRound);
 resize();
 
 let lastTime = performance.now();

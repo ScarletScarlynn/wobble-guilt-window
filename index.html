@@ -15,6 +15,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
+        position: relative;
       }
       canvas {
         display: block;
@@ -25,10 +26,29 @@
         border-radius: 16px;
         box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
       }
+      button {
+        position: absolute;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        right: max(16px, env(safe-area-inset-right));
+        z-index: 10;
+        font: inherit;
+        color: #ffffff;
+        background: #e94560;
+        border: none;
+        border-radius: 999px;
+        padding: 12px 20px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button:active {
+        transform: scale(0.96);
+      }
     </style>
   </head>
   <body>
     <canvas id="scene" aria-label="A wobbly blob you can poke"></canvas>
+    <button id="resetButton" type="button">Reset</button>
     <script type="module" src="src/main.js"></script>
   </body>
 </html>
