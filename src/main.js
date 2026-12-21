@@ -1,4 +1,4 @@
-import { nudge as wobbleNudge, guiltFromWobble } from './wobble.js';
+import { nudge as wobbleNudge, guiltFromWobble, reset } from './wobble.js';
 import { playNudgeBlip, playGuiltSting, endRoundMessage } from './sound.js';
 
 const canvas = document.getElementById('scene');
@@ -78,9 +78,31 @@ function keyDown(event) {
 
 window.addEventListener('keydown', keyDown);
 window.addEventListener('resize', resize);
+
+document.getElementById('resetButton').addEventListener('click', resetRound);
+
 resize();
 
 let lastTime = performance.now();
+
+function resetRound() {
+  reset(state);
+  state.guilt = 0;
+  state.roundOver = false;
+  state.stingPlayed = false;
+  state.cx = width * 0.5;
+  state.cy = height * 0.5;
+  lastPointer = null;
+
+  const message = document.getElementById('end-message');
+  if (message) {
+    message.style.opacity = '0';
+    if (message._hideTimeout) {
+      clearTimeout(message._hideTimeout);
+      message._hideTimeout = null;
+    }
+  }
+}
 
 function update(dt) {
   state.time += dt;
