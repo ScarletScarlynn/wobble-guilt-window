@@ -1,3 +1,5 @@
+import { playNudgeBlip, playGuiltSting, endRoundMessage } from './sound.js';
+
 const canvas = document.getElementById('scene');
 const ctx = canvas.getContext('2d');
 
@@ -12,6 +14,9 @@ const state = {
   wobble: 0,
   squash: 0,
   time: 0,
+  guilt: 0,
+  roundOver: false,
+  stingPlayed: false,
 };
 
 let lastPointer = null;
@@ -26,11 +31,13 @@ function resize() {
 }
 
 function nudge(dx, dy) {
+  if (state.roundOver) return;
   const length = Math.hypot(dx, dy) || 1;
   const force = 2.4;
   state.vx += (dx / length) * force;
   state.vy += (dy / length) * force;
   state.wobble = Math.min(2, state.wobble + 0.75);
+  playNudgeBlip();
 }
 
 function pointerDown(event) {
@@ -85,6 +92,18 @@ function update(dt) {
   state.vx *= damping;
   state.vy *= damping;
   state.wobble *= Math.pow(0.93, dt * 60);
+
+  if (!state.roundOver) {
+    state.guilt = Math.min(1, state.wobble / 2);
+    if (!state.stingPlayed && state.guilt >= 0.7) {
+      playGuiltSting();
+      state.stingPlayed = true;
+    }
+    if (state.guilt >= 1 || state.time >= 20) {
+      endRoundMessage();
+      state.roundOver = true;
+    }
+  }
 
   state.cx += state.vx * dt * 60;
   state.cy += state.vy * dt * 60;
